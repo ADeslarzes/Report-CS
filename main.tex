@@ -137,10 +137,10 @@ For the simulations presented here we take $N_{\text{cells}} = 6$ and $a = 1.704
 
 
 \section{Pair correlation function $g(r)$}
-The pair correlation function, defined as $g(r)=\rho(r)/\rho_0$ where $\rho(r)=\sum_{j=1}^{N}\delta(\vec r-\vec r_{ij})$ for a specified atom $i$ and $\rho_0=\langle\rho(r)\rangle$ the average on the system, quantifies how the particle of interest is surrounded by other particles \cite{Pair_correlation}. Here, this quantity is computed using three differents methods, namely NVE molecular dynamics, Nosé-Hoover molecular dynamics and Monte Carlo simulation. In Figure~\ref{fig:pair correlation}, the three results are compared to each others and to the A. Rahman paper \cite{Rahman}. $r$ is expressed in units of $\sigma$ in Lennard-Jones (reduced) units. Converting to physical units using $\sigma = 3.4~\text{\AA}$ (the value for argon), $r$ is expressed in \AA. The pair correlation function $g(r)$ itself is dimensionless. Figure~\ref{fig:pair correlation} shows the three methods used to compute the pair correlation function vs the radius in physical units. 
+The pair correlation function, defined as $g(r)=\rho(r)/\rho_0$ where $\rho(r)=\sum_{j=1}^{N}\delta(\vec r-\vec r_{ij})$ for a specified atom $i$ and $\rho_0=\langle\rho(r)\rangle$ the average on the system, quantifies how the particle of interest is surrounded by other particles \cite{Pair_correlation}. Here, this quantity is computed using three different methods, namely NVE molecular dynamics, Nosé-Hoover molecular dynamics and Monte Carlo simulation. In Figure~\ref{fig:pair correlation}, the three results are compared to each other and to the A. Rahman paper \cite{Rahman}. $r$ is expressed in units of $\sigma$ in Lennard-Jones (reduced) units. Converting to physical units using $\sigma = 3.4~\text{\AA}$ (the value for argon), $r$ is expressed in \AA. The pair correlation function $g(r)$ itself is dimensionless. Figure~\ref{fig:pair correlation} shows the three methods used to compute the pair correlation function vs the radius in physical units. 
 
 \paragraph{Via NVE molecular dynamics:} In this section we use the NVE molecular dynamics to get $g(r)$. After bringing the system to the temperature of $94.4$ K, we thermalise the system by running again the same simulation. 
-\paragraph{Via Nosé-Hoover molecular dynamics:} In this section we use the NVT molecular dynamics (Nosé-Hooser). The system is evolved following the same steps as for NVE molecular dynamics.
+\paragraph{Via Nosé-Hoover molecular dynamics:} In this section we use the NVT molecular dynamics (Nosé-Hoover). The system is evolved following the same steps as for NVE molecular dynamics.
 \paragraph{Via Monte Carlo simulation:} In this section, $g(r)$ is computed using Monte Carlo simulation. Each Monte Carlo move displaces one particle $i$ and is accepted with probability
 $
 p_{\text{acc}} = \min\left(1,\, e^{-\beta \Delta E}\right), \, \Delta E = E_i^{\text{new}} - E_i^{\text{old}},
@@ -178,7 +178,7 @@ g(r_k) = \frac{\rho(r_k)}{\rho_0} \approx \frac{2V}{N(N-1)} \cdot \frac{1}{4\pi 
 
 
 
-\paragraph{Discussion:} In Figure~\ref{fig:pair correlation} it can be seen that all three models are very similar and show mostly the same curve. Table~\ref{tab:gr_peaks} compare the peaks obtained from Rahman paper and the 3 models above. The first peak coincide with Rahman  whereas the two next are a bit shifted but stay close to the reference. From this graph, it can be deduced the distance between shells around a chsoen atom. Close to it, i.e. below $3\,\AA$, no atoms are present and the first shell, the most populated, appears at $3.7 \AA$. 
+\paragraph{Discussion:} In Figure~\ref{fig:pair correlation} it can be seen that all three models are very similar and show mostly the same curve. Table~\ref{tab:gr_peaks} compares the peaks obtained from Rahman paper and the 3 models above. The first peak coincides with Rahman  whereas the two next are a bit shifted but stay close to the reference. From this graph, it can be deduced the distance between shells around a chosen atom. Close to it, i.e. below $3\,\AA$, no atoms are present and the first shell, the most populated, appears at $3.7 \AA$. 
 
 \begin{table}[h]
 \centering
@@ -196,7 +196,7 @@ Peak & Rahman & 3 models \\
 \end{table}
 
 \section{Structure factor $S(k)$}
-The structure factor $S(k)$ is a quantity that can be measured experimentally and also obtained through direct sampling $\quad S(k) = \frac{1}{N}\left\langle \varrho(\vec{k})\,\varrho(-\vec{k}) \right\rangle$ where $\varrho(\vec{k}) = \sum_{i=1}^{N} e^{-i\vec{k}\cdot\vec{r}_i}, \quad $ or also through Fourier transform (knowing the pair correlation function) $S(k) = 1 + 4\pi\rho_0 \int_0^\infty \big[g(r)-1\big]\,\frac{\sin kr}{kr}\,r^2\,dr$. The Monte Carlo method is also plotted for completness. This three methods are compared against each others and also against A. Rahman paper. The simulation is run with NVE. The Figure~\ref{fig:S(k)} represent the three methods for the structure factor. 
+The structure factor $S(k)$ is a quantity that can be measured experimentally and also obtained through direct sampling $\quad S(k) = \frac{1}{N}\left\langle \varrho(\vec{k})\,\varrho(-\vec{k}) \right\rangle$ where $\varrho(\vec{k}) = \sum_{i=1}^{N} e^{-i\vec{k}\cdot\vec{r}_i}, \quad $ or also through Fourier transform (knowing the pair correlation function) $S(k) = 1 + 4\pi\rho_0 \int_0^\infty \big[g(r)-1\big]\,\frac{\sin kr}{kr}\,r^2\,dr$. The Monte Carlo method is also plotted for completeness. These three methods are compared against each other and also against A. Rahman paper. The simulation is run with NVE. The Figure~\ref{fig:S(k)} represents the three methods for the structure factor. 
 
 \begin{figure}[H]
     \centering
@@ -205,7 +205,7 @@ The structure factor $S(k)$ is a quantity that can be measured experimentally an
     \label{fig:S(k)}
 \end{figure}
 
-\paragraph{Discussion:} Figure~\ref{fig:S(k)} shows the structure factor $S(k)$ computed throughthe 3 models above. It can be seen that for small $k$, i.e big scale, the $S(k)$ curve through Fourier transform is very noisy but shows a smoother curve at smaller scales as it can be seen in the window at the second peak. For the direct method, at large scale the curve is smooth whereas at low scale it present huge edges. This can be explained by the fact that for the Fourier transform, there is a division by $k$ which can diverge for small $k$. For direct sampling, it is a sum of N terms (sum over the N atoms), therefore the resolution of the curve is entirely dependent on the number of atoms considered. In this work $N=864$ atoms which is too few for a good average. 
+\paragraph{Discussion:} Figure~\ref{fig:S(k)} shows the structure factor $S(k)$ computed through the 3 models above. It can be seen that for small $k$, i.e big scale, the $S(k)$ curve through Fourier transform is very noisy but shows a smoother curve at smaller scales as it can be seen in the window at the second peak. For the direct method, at large scale the curve is smooth whereas at low scale it presents huge edges. This can be explained by the fact that for the Fourier transform, there is a division by $k$ which can diverge for small $k$. For direct sampling, it is a sum of N terms (sum over the N atoms), therefore the resolution of the curve is entirely dependent on the number of atoms considered. In this work $N=864$ atoms which is too few for a good average. 
 The peaks obtained are also compared to the reference in Table~\ref{tab:sk_peaks}.
 \begin{table}[h]
 \centering
@@ -237,16 +237,16 @@ Figure~\ref{fig:Displacement plot} shows the diffusion coefficient from the 2 me
         \centering
         \includegraphics[width=\linewidth]{5.png}
         \caption{}
-        \label{fig:msd}
+        \label{fig:vacf}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.48\linewidth}
         \centering
         \includegraphics[width=\linewidth]{6.png}
         \caption{}
-        \label{fig:vacf}
+        \label{fig:msd}
     \end{subfigure}
-    \caption{(a) $VACF(t)$ for many realisation and its average, (b) $MSD(t)$ for many realisation with its average and a linear fit on that average from which the diffusion coefficient is extracted $D=\frac{\partial_tMSD(t)}{6}$ }
+    \caption{(a) $VACF(t)$ for many realisations and its average, (b) $MSD(t)$ for many realisations with its average and a linear fit on that average from which the diffusion coefficient is extracted $D=\frac{\partial_tMSD(t)}{6}$ }
     \label{fig:msd_vacf}
 \end{figure}
 \begin{figure}[H]
@@ -267,7 +267,7 @@ For the MSD method, the error comes mostly from the window chosen for the linear
 \section{Average potential energy U}
 The total potential energy (cf Equation~\ref{eq:Tot_En}) is computed using MC such that $U = \langle E \rangle_\omega / N \approx \frac{1}{n_{\text{ave}}}\sum_{n=1}^{n_{\text{ave}}} \frac{E(\vec x^{(n)})}{N}$ where $\vec x^{(n)}$ is sampled following the Boltzmann weight normalized distribution $\omega(\vec x) = \frac{e^{-\beta E(\vec x)}}{Z}$.
 
-The blocking analysis is used with a depth of 17. For 200'000 saved samples, the average obtained is $U^*=-5.78 \Rightarrow U \approx (-9.569\cdot 10^{-21} \pm 0.9\cdot 10^{-24})$ [J], where the error is given by the blocking procedure in Figure~\ref{fig:block}. It gives the dependence of $\sigma_I$, the error on the potential, with $M$ the depth. It can be seen that a plateau is reached between $M=10$ and $M=14$. Also the error on each datapoint increases considerably for $M>10$. A good idea is then to choose $M=10$ as blocking depth.
+The blocking analysis is used with a depth of 17. For 200'000 saved samples, the average obtained is $U^*=-5.778 \Rightarrow U \approx (-9.573\cdot 10^{-21} \pm 0.81\cdot 10^{-24})$ [J], where the error is given by the blocking procedure in Figure~\ref{fig:block}. It gives the dependence of $\sigma_I$, the error on the potential, with $M$ the depth. It can be seen that a plateau is reached around $M=9$ to $M=12$. Beyond $M=12$ the number of independent blocks becomes too small and the error on $\sigma_I$ itself grows rapidly, making the estimate unreliable. A good idea is then to choose $M=12$ as blocking depth.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.45\linewidth]{56.png}
@@ -275,7 +275,7 @@ The blocking analysis is used with a depth of 17. For 200'000 saved samples, the
     \label{fig:U_iter}
 \end{figure}
 
-The time correlation is defined such that $\tau = \frac{1}{2} \sum_{k \in \Omega} C_{AA}(k)$ where $C_{AA}(k) = \frac{\langle (A_n - \langle A_n \rangle)(A_{n+k} - \langle A_{n+k} \rangle) \rangle}{\langle A_n^2 \rangle - \langle A_n \rangle^2} = \frac{\langle A_n A_{n+k} \rangle - \langle A_n \rangle^2}{\sigma_A^2}$. Moreover $\sigma_I^2 = \frac{\sigma_A^2}{n_{ave}}\cdot 2\tau $ where $\sigma_A$ is the standard deviation for one sample. Once the blocking intervals exceed the correlation time, consecutive blocks become effectively independent and $\sigma_I$ reaches a plateau; the height of this plateau gives the corrected error $\Delta U \approx 5.5\cdot 10^{-4}\,\epsilon$. A large $\tau$ indicates that successive accepted configurations remain statistically dependent over many cycles. The converged value of $\tau$ is given by the height of the plateau in Figure~\ref{fig:tau}, i.e. approximately $\tau \approx 37$.
+The time correlation is defined such that $\tau = \frac{1}{2} \sum_{k \in \Omega} C_{AA}(k)$ where $C_{AA}(k) = \frac{\langle (A_n - \langle A_n \rangle)(A_{n+k} - \langle A_{n+k} \rangle) \rangle}{\langle A_n^2 \rangle - \langle A_n \rangle^2} = \frac{\langle A_n A_{n+k} \rangle - \langle A_n \rangle^2}{\sigma_A^2}$. Moreover $\sigma_I^2 = \frac{\sigma_A^2}{n_{ave}}\cdot 2\tau $ where $\sigma_A$ is the standard deviation for one sample. Once the blocking intervals exceed the correlation time, consecutive blocks become effectively independent and $\sigma_I$ reaches a plateau; the height of this plateau gives the corrected error $\Delta U \approx 4.9\cdot 10^{-4}\,\epsilon$. A large $\tau$ indicates that successive accepted configurations remain statistically dependent over many cycles. The converged value of $\tau$ is given by the height of the plateau in Figure~\ref{fig:tau}, i.e. approximately $\tau \approx 34$.
 
 \begin{figure}[H]
     \centering
@@ -300,7 +300,7 @@ The time correlation is defined such that $\tau = \frac{1}{2} \sum_{k \in \Omega
 
 
 \section{Conclusion}
-In this work, some properties of liquid argon were studied and compared to the Rahman paper \cite{Rahman}. The pair correlation function $g(r)$ has been computed using three different methods, all giving similar results and close to the Rahman paper. The structure factor was also computed using two different methods, NVE direct and NVE FT, the second one giving better values. The diffusion coefficient was also computed using the VACF and MSD methods, both overestimating the reference value from Rahman's paper. The average potential energy $U$ was computed using Monte Carlo simulation combined with a blocking analysis, giving $U \approx -9.57\times10^{-21}$~J with an estimated error $\Delta U \approx 0.9\times10^{-24}$~J. Overall, the results obtained from the different methods are in good agreement with each other and with the reference values of Rahman, validating the simulation approaches used in this work.
+In this work, some properties of liquid argon were studied and compared to the Rahman paper \cite{Rahman}. The pair correlation function $g(r)$ has been computed using three different methods, all giving similar results and close to the Rahman paper. The structure factor was also computed using two different methods, NVE direct and NVE FT, the second one giving better values. The diffusion coefficient was also computed using the VACF and MSD methods, both overestimating the reference value from Rahman's paper. The average potential energy $U$ was computed using Monte Carlo simulation combined with a blocking analysis, giving $U \approx -9.57\times10^{-21}$~J with an estimated error $\Delta U \approx 0.81\times10^{-24}$~J. Overall, the results obtained from the different methods are in good agreement with each other and with the reference values of Rahman, validating the simulation approaches used in this work.
 
 
 \newpage

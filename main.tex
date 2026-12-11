@@ -1,0 +1,332 @@
+\documentclass[a4paper, 12pt,oneside]{article}
+%On peut changer "oneside" en "twoside" si on sait que le résultat sera recto-verso.
+%Cela influence les marges (pas ici car elles sont identiques à droite et à gauche)
+
+% pour l'inclusion de figures en eps,pdf,jpg,....
+\usepackage{graphicx}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{float}
+% Font: 12 pt Times (text and math)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+% Helvetica for sans-serif parts (cover page)
+\usepackage[scaled=.92]{helvet}
+
+% Line spacing: 1.25
+\usepackage{setspace}
+\setstretch{1.25}
+\usepackage{amsmath}
+% ---------- Packages ----------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage{amssymb,bm}
+\usepackage{physics}   % braket removed: it conflicts with physics
+\usepackage{siunitx}
+\usepackage{xcolor}
+\sisetup{separate-uncertainty}
+\usepackage{enumitem}
+\usepackage{subcaption}
+\usepackage{units}
+\usepackage{verbatim}
+\usepackage{verbdef}
+\usepackage[colorlinks,bookmarks=false,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\usepackage{cleveref}
+
+% le tout en langue francaise
+%\usepackage[francais]{babel}
+
+% on peut ecrire directement les charactères avec l'accent
+\usepackage[T1]{fontenc}
+
+% a utiliser sur Linux/Windows
+%\usepackage[latin1]{inputenc}
+
+% a utiliser avec UTF8
+\usepackage[utf8]{inputenc}
+%Très utiles pour les groupes mixtes mac/PC. Un fichier texte enregistré sous codage UTF-8 est lisible dans les deux environnement.
+%Plus de problème de caractères accentués et spéciaux qui ne s'affichent pas
+
+% a utiliser sur le Mac
+%\usepackage[applemac]{inputenc}
+
+% pour l'inclusion de liens dans le document (pdflatex)
+\usepackage[colorlinks,bookmarks=false,linkcolor=black,urlcolor=blue, citecolor=black]{hyperref}
+
+\usepackage{cleveref}
+
+%Pour l'utilisation plus simple des unités et fractions
+\usepackage{units}
+
+%Pour utiliser du time new roman... Comenter pour utiliser du ComputerModern
+%\usepackage{mathptmx}
+
+%Pour du code non interprété
+\usepackage{verbatim}
+\usepackage{verbdef}% http://ctan.org/pkg/verbdef
+
+%Pour changer la taille des titres de section et subsection. Ajoutez manuellement les autres styles si besoin.
+\makeatletter
+
+\renewcommand{\section}{\@startsection {section}{1}{\z@}%
+             {-3.5ex \@plus -1ex \@minus -.2ex}%
+             {2.3ex \@plus.2ex}%
+             {\normalfont\normalsize\bfseries}}
+\makeatother
+
+\makeatletter
+\renewcommand{\subsection}{\@startsection {subsection}{1}{\z@}%
+             {-3.5ex \@plus -1ex \@minus -.2ex}%
+             {2.3ex \@plus.2ex}%
+             {\normalfont\normalsize\bfseries}}
+\makeatother
+
+%Début du document
+\begin{document}
+\title{\normalsize{Lab Work Report - Group N$^\circ$\\ XX - Experiment}}
+\date{\normalsize{\today}}
+\author{\normalsize{Name} 1\and \normalsize{Name 2}}
+%Crée la page de titre
+%\maketitle
+%Ajoute la table des matières
+%\tableofcontents
+%Début du rapport à la page suivante
+%\newpage
+
+%De manière à ce que template latex ressemble au mieux au template word, on empêche latex de créer la page de titre et la créons à la main
+%En taille de police 12, la commande \large donne une taille de police 14
+%On utilise la commande \sffamily pour créer des caractères sans-serif
+
+\begin{center}
+\large\textbf{\sffamily Report for Computer Simulation of Physical Systems I}\\%
+\large\sffamily Deslarzes Aymeric \\%
+\large\sffamily \today\qquad Alfredo Pasquarello \\%
+\end{center}
+\section{Introduction}
+This report studies the physical properties of a Lennard-Jones liquid. These properties are computed using different simulation techniques, such as NVE molecular dynamics, Monte Carlo integration and Nosé-Hoover molecular dynamics. 
+
+
+\section{Background}
+We define the system as follows. We consider a system of $N$ argon atoms interacting through the Lennard-Jones (LJ) potential
+\begin{equation}
+    V(r) = 4\varepsilon \left[ \left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^{6} \right],
+\end{equation}
+where $\sigma$ and $\varepsilon$ are, respectively, the length and energy scales of the interaction, and $r$ is the distance between a pair of atoms. The total energy is therefore
+\begin{equation}
+    E_{\text{tot}} = \sum_{i<j,\; r_{ij} \le r_c} 4\epsilon\left[\left(\frac{\sigma}{r_{ij}}\right)^{12} - \left(\frac{\sigma}{r_{ij}}\right)^{6}\right]
+    \label{eq:Tot_En}
+\end{equation}
+where $r_c$ is the cutoff radius.
+All quantities are expressed in reduced (LJ) units, defined by setting $\sigma = \varepsilon = m = k_B = 1$; the reduced temperature is then $T^{*} = k_B T / \varepsilon$.
+
+The atoms are initially arranged on a face-centered cubic (FCC) lattice, built from $N_{\text{cells}}$ unit cells along each spatial direction, with lattice parameter $a$. The simulation box is cubic, of side length
+\begin{equation}
+    L = a \, N_{\text{cells}},
+\end{equation}
+and contains
+\begin{equation}
+    N = 4 N_{\text{cells}}^3
+\end{equation}
+atoms, since each FCC unit cell holds $4$ atoms. Periodic boundary conditions are applied in all three directions.
+
+For the simulations presented here we take $N_{\text{cells}} = 6$ and $a = 1.7048$ (in units of $\sigma$), giving $N = 4 \times 6^3 = 864$ atoms and a box size $L = a N_{\text{cells}} \approx 10.23$. To model liquid argon, we use $\varepsilon / k_B = 120~\text{K}$, and target the physical temperature $T_{\text{phys}} = 94.4~\text{K}$, corresponding to a reduced temperature
+\begin{equation}
+    T^{*} = \frac{T_{\text{phys}}}{\varepsilon / k_B} \approx 0.787.
+\end{equation}
+
+
+\section{Pair correlation function $g(r)$}
+The pair correlation function, defined as $g(r)=\rho(r)/\rho_0$ where $\rho(r)=\sum_{j=1}^{N}\delta(\vec r-\vec r_{ij})$ for a specified atom $i$ and $\rho_0=\langle\rho(r)\rangle$ the average on the system, quantifies how the particle of interest is surrounded by other particles \cite{Pair_correlation}. Here, this quantity is computed using three differents methods, namely NVE molecular dynamics, Nosé-Hoover molecular dynamics and Monte Carlo simulation. In Figure~\ref{fig:pair correlation}, the three results are compared to each others and to the A. Rahman paper \cite{Rahman}. $r$ is expressed in units of $\sigma$ in Lennard-Jones (reduced) units. Converting to physical units using $\sigma = 3.4~\text{\AA}$ (the value for argon), $r$ is expressed in \AA. The pair correlation function $g(r)$ itself is dimensionless. Figure~\ref{fig:pair correlation} shows the three methods used to compute the pair correlation function vs the radius in physical units. 
+
+\paragraph{Via NVE molecular dynamics:} In this section we use the NVE molecular dynamics to get $g(r)$. After bringing the system to the temperature of $94.4$ K, we thermalise the system by running again the same simulation. 
+\paragraph{Via Nosé-Hoover molecular dynamics:} In this section we use the NVT molecular dynamics (Nosé-Hooser). The system is evolved following the same steps as for NVE molecular dynamics.
+\paragraph{Via Monte Carlo simulation:} In this section, $g(r)$ is computed using Monte Carlo simulation. Each Monte Carlo move displaces one particle $i$ and is accepted with probability
+$
+p_{\text{acc}} = \min\left(1,\, e^{-\beta \Delta E}\right), \, \Delta E = E_i^{\text{new}} - E_i^{\text{old}},
+$
+where
+\begin{equation}
+E_i = \sum_{j \neq i,\; r_{ij} \le r_c} 4\epsilon\left[\left(\frac{\sigma}{r_{ij}}\right)^{12} - \left(\frac{\sigma}{r_{ij}}\right)^{6}\right]
+\end{equation}
+is the interaction energy of particle $i$ with all other particles. This generates a Markov chain of configurations $\vec x$ distributed according to the canonical distribution
+$
+\omega(\vec x) = \frac{e^{-\beta E(\vec x)}}{Z}.
+$
+
+To obtain $g(r)$, we sample the observable
+\begin{equation}
+A_k(\vec x) = \sum_{i<j} 1\!\left[\, r_{ij}(\vec x) \in \text{bin } k \,\right],
+\end{equation}
+i.e. the number of particle pairs with separation in bin $k$, and estimate its ensemble average by the Monte Carlo average over $N_{\text{MC}}$ sampled configurations, discarding the first $N_0$ (equilibration):
+\begin{equation}
+\langle A_k \rangle_\omega \approx \frac{1}{N_{\text{MC}} - N_0}\sum_{i > N_0}^{N_{\text{MC}}} A_k(\vec x_i).
+\end{equation}
+
+Finally, using $\rho_0 = N/V$ and $\rho(r_k) = \dfrac{2\langle A_k \rangle_\omega}{N \cdot 4\pi r_k^2 \Delta r}$, the pair correlation function is
+\begin{equation}
+g(r_k) = \frac{\rho(r_k)}{\rho_0} \approx \frac{2V}{N(N-1)} \cdot \frac{1}{4\pi r_k^2\, \Delta r} \cdot \frac{1}{N_{\text{MC}} - N_0} \sum_{i > N_0}^{N_{\text{MC}}} A_k(\vec x_i).
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{12.png}
+    \caption{Pair correlation computed using three different methods.}
+    \label{fig:pair correlation}
+\end{figure}
+
+
+
+
+\paragraph{Discussion:} In Figure~\ref{fig:pair correlation} it can be seen that all three models are very similar and show mostly the same curve. Table~\ref{tab:gr_peaks} compare the peaks obtained from Rahman paper and the 3 models above. The first peak coincide with Rahman  whereas the two next are a bit shifted but stay close to the reference. From this graph, it can be deduced the distance between shells around a chsoen atom. Close to it, i.e. below $3\,\AA$, no atoms are present and the first shell, the most populated, appears at $3.7 \AA$. 
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c c c}
+\hline
+Peak & Rahman & 3 models \\
+\hline
+1st & 3.7~\AA & $\approx$ 3.7~\AA \\
+2nd & 7.0~\AA & $\approx$ 7.1~\AA \\
+3rd & 10.4~\AA & $\approx$ 10.2~\AA \\
+\hline
+\end{tabular}
+\caption{Comparison of the positions of the successive peaks of $g(r)$ with the reference values of Rahman~\cite{Rahman}.}
+\label{tab:gr_peaks}
+\end{table}
+
+\section{Structure factor $S(k)$}
+The structure factor $S(k)$ is a quantity that can be measured experimentally and also obtained through direct sampling $\quad S(k) = \frac{1}{N}\left\langle \varrho(\vec{k})\,\varrho(-\vec{k}) \right\rangle$ where $\varrho(\vec{k}) = \sum_{i=1}^{N} e^{-i\vec{k}\cdot\vec{r}_i}, \quad $ or also through Fourier transform (knowing the pair correlation function) $S(k) = 1 + 4\pi\rho_0 \int_0^\infty \big[g(r)-1\big]\,\frac{\sin kr}{kr}\,r^2\,dr$. The Monte Carlo method is also plotted for completness. This three methods are compared against each others and also against A. Rahman paper. The simulation is run with NVE. The Figure~\ref{fig:S(k)} represent the three methods for the structure factor. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{7.png}
+    \caption{Structure factor through 3 models, MC, NVE direct and NVE FT.}
+    \label{fig:S(k)}
+\end{figure}
+
+\paragraph{Discussion:} Figure~\ref{fig:S(k)} shows the structure factor $S(k)$ computed throughthe 3 models above. It can be seen that for small $k$, i.e big scale, the $S(k)$ curve through Fourier transform is very noisy but shows a smoother curve at smaller scales as it can be seen in the window at the second peak. For the direct method, at large scale the curve is smooth whereas at low scale it present huge edges. This can be explained by the fact that for the Fourier transform, there is a division by $k$ which can diverge for small $k$. For direct sampling, it is a sum of N terms (sum over the N atoms), therefore the resolution of the curve is entirely dependent on the number of atoms considered. In this work $N=864$ atoms which is too few for a good average. 
+The peaks obtained are also compared to the reference in Table~\ref{tab:sk_peaks}.
+\begin{table}[h]
+\centering
+\begin{tabular}{c c c c}
+\hline
+Peak & Rahman~\cite{Rahman} & NVE direct & NVE FT \\
+\hline
+1st & $2.0\,\text{\AA}^{-1}$   & $\approx 2\,\text{\AA}^{-1}$   & $\approx 2\,\text{\AA}^{-1}$   \\
+2nd & $3.68\,\text{\AA}^{-1}$  & $\approx 3.7\,\text{\AA}^{-1}$ & $\approx 3.6\,\text{\AA}^{-1}$ \\
+3rd & $5.44\,\text{\AA}^{-1}$  & $\approx 5.5\,\text{\AA}^{-1}$ & $\approx 5.5\,\text{\AA}^{-1}$ \\
+\hline
+\end{tabular}
+\caption{Comparison of the positions of the successive peaks of $S(k)$ obtained via direct sampling and via Fourier transform of $g(r)$ from NVE molecular dynamics, with the reference values of Rahman~\cite{Rahman} ($\kappa\sigma = 6.8,\,12.5,\,18.5$, converted to physical units using $\sigma=3.4$~\text{\AA}).}
+\label{tab:sk_peaks}
+\end{table}
+
+
+\section{Diffusion coefficient $D$}
+In this section we will study the diffusion coefficient $D$ through 2 methods using the NVE molecular dynamics, namely Einstein's relations $D = \lim_{t\to\infty} \frac{1}{6t}\,\left\langle \lVert \Delta \vec{r}(t) \rVert^2 \right\rangle$ where the $MSD(t)=\lVert \Delta \vec{r}(t) \rVert^2 = \left\langle \frac{1}{N}\sum_{I=1}^{N} \lVert \Delta \vec{r}_I(t) \rVert^2 \right\rangle
+= \left\langle \frac{1}{N}\sum_{I=1}^{N} \lVert \vec{r}_I(t) - \vec{r}_I(0) \rVert^2 \right\rangle
+$ where $ \left \langle \cdot\right\rangle$ is the average over the configurations. Moreover $\partial_t MSD(t)=6D$. The second method is the velocity-velocity autocorrelation function $D = \int_0^{\infty} \mathrm{d}\tau \, \left\langle v_x(\tau)\, v_x(0) \right\rangle \approx \frac{1}{3}\sum_n \mathrm{VACF}(t_n)\Delta t
+$ which is the Green Kubo formula. We used the isotropy of the system, i.e. $\left\langle v_x(\tau)\, v_x(0) \right\rangle = \frac{1}{3}\left\langle \vec{v}(\tau)\cdot\vec{v}(0) \right\rangle
+$ and we define $\text{VACF}(\tau) = \left\langle \vec{v}(\tau)\cdot\vec{v}(0) \right\rangle $ the velocity-velocity autocorrelation function. It tells how long a particle remembers its IC. The Figure~\ref{fig:msd_vacf}(a) represents the $VACF(t)$ for many realisations and its average and Figure~\ref{fig:msd_vacf}(b) shows the $MSD(t)$ from which the diffusion coefficient is extracted from the slope of the linear fit.
+Figure~\ref{fig:Displacement plot} shows the diffusion coefficient from the 2 methods and their average. 
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{5.png}
+        \caption{}
+        \label{fig:msd}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{6.png}
+        \caption{}
+        \label{fig:vacf}
+    \end{subfigure}
+    \caption{(a) $VACF(t)$ for many realisation and its average, (b) $MSD(t)$ for many realisation with its average and a linear fit on that average from which the diffusion coefficient is extracted $D=\frac{\partial_tMSD(t)}{6}$ }
+    \label{fig:msd_vacf}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{8.png}
+    \caption{Diffusion coefficient for MSD and VACF; the means are $\langle D_{MSD}\rangle = (2.63 \pm 0.06)\cdot 10^{-5}\,\mathrm{cm^2/s}$ and $\langle D_{VACF}\rangle = (2.53 \pm 0.11)\cdot 10^{-5}\,\mathrm{cm^2/s}$.}
+    \label{fig:Displacement plot}
+\end{figure}
+
+
+
+
+\paragraph{Discussion:} Both methods yield diffusion coefficients that overestimate the reference value of Rahman~\cite{Rahman}, $D = 2.43\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$. $D_{\text{MSD}} = (2.63 \pm 0.06)\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$ and $D_{\text{VACF}} = (2.53 \pm 0.11)\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$, i.e. about $8\%$ and $4\%$ higher, respectively.
+
+For the MSD method, the error comes mostly from the window chosen for the linear fit: the quadratic (ballistic) part should be disregarded before fitting to get a better slope estimate. For the VACF method, the error comes mostly from truncating the integral once the autocorrelation has decayed into noise, where the long-time tail is dominated by statistical fluctuations rather than signal.
+
+
+\section{Average potential energy U}
+The total potential energy (cf Equation~\ref{eq:Tot_En}) is computed using MC such that $U = \langle E \rangle_\omega / N \approx \frac{1}{n_{\text{ave}}}\sum_{n=1}^{n_{\text{ave}}} \frac{E(\vec x^{(n)})}{N}$ where $\vec x^{(n)}$ is sampled following the Boltzmann weight normalized distribution $\omega(\vec x) = \frac{e^{-\beta E(\vec x)}}{Z}$.
+
+The blocking analysis is used with a depth of 17. For 200'000 saved samples, the average obtained is $U^*=-5.78 \Rightarrow U \approx (-9.569\cdot 10^{-21} \pm 0.9\cdot 10^{-24})$ [J], where the error is given by the blocking procedure in Figure~\ref{fig:block}. It gives the dependence of $\sigma_I$, the error on the potential, with $M$ the depth. It can be seen that a plateau is reached between $M=10$ and $M=14$. Also the error on each datapoint increases considerably for $M>10$. A good idea is then to choose $M=10$ as blocking depth.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{56.png}
+    \caption{Physical potential as a function of iteration using Monte Carlo.}
+    \label{fig:U_iter}
+\end{figure}
+
+The time correlation is defined such that $\tau = \frac{1}{2} \sum_{k \in \Omega} C_{AA}(k)$ where $C_{AA}(k) = \frac{\langle (A_n - \langle A_n \rangle)(A_{n+k} - \langle A_{n+k} \rangle) \rangle}{\langle A_n^2 \rangle - \langle A_n \rangle^2} = \frac{\langle A_n A_{n+k} \rangle - \langle A_n \rangle^2}{\sigma_A^2}$. Moreover $\sigma_I^2 = \frac{\sigma_A^2}{n_{ave}}\cdot 2\tau $ where $\sigma_A$ is the standard deviation for one sample. Once the blocking intervals exceed the correlation time, consecutive blocks become effectively independent and $\sigma_I$ reaches a plateau; the height of this plateau gives the corrected error $\Delta U \approx 5.5\cdot 10^{-4}\,\epsilon$. A large $\tau$ indicates that successive accepted configurations remain statistically dependent over many cycles. The converged value of $\tau$ is given by the height of the plateau in Figure~\ref{fig:tau}, i.e. approximately $\tau \approx 37$.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{3.png}
+        \caption{}
+        \label{fig:block}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{0.png}
+        \caption{}
+        \label{fig:tau}
+    \end{subfigure}
+    \caption{(a) Standard deviation of $U$ (b) correlation time vs the depth of the blocking analysis.}
+    \label{fig:msd_vacf_2}
+\end{figure}
+
+
+
+
+\section{Conclusion}
+In this work, some properties of liquid argon were studied and compared to the Rahman paper \cite{Rahman}. The pair correlation function $g(r)$ has been computed using three different methods, all giving similar results and close to the Rahman paper. The structure factor was also computed using two different methods, NVE direct and NVE FT, the second one giving better values. The diffusion coefficient was also computed using the VACF and MSD methods, both overestimating the reference value from Rahman's paper. The average potential energy $U$ was computed using Monte Carlo simulation combined with a blocking analysis, giving $U \approx -9.57\times10^{-21}$~J with an estimated error $\Delta U \approx 0.9\times10^{-24}$~J. Overall, the results obtained from the different methods are in good agreement with each other and with the reference values of Rahman, validating the simulation approaches used in this work.
+
+
+\newpage
+%Bibliographie
+\begin{thebibliography}{99}
+\bibitem{Pair_correlation}
+\label{Pair_correlation}
+EPFL - Scientific Information and Libraries. (Accessed September 30, 2026). Pair correlation function - an overview.
+\url{https://www.sciencedirect.com/topics/mathematics/pair-correlation-function}
+
+\bibitem{Rahman}
+\label{Rahman}
+A. Rahman, Correlations in the Motion of Atoms in Liquid Argon, Phys. Rev. 136, A405 (1964), (accessed November 24, 2026)
+\url{https://norman.jiht.ru/student/morozov/Rahman_PR64.pdf}
+
+
+
+
+
+
+
+
+
+\end{thebibliography}
+
+\end{document}
+
+
+

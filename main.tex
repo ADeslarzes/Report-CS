@@ -130,7 +130,7 @@ and contains
 \end{equation}
 atoms, since each FCC unit cell holds $4$ atoms. Periodic boundary conditions are applied in all three directions.
 
-For the simulations presented here we take $N_{\text{cells}} = 6$ and $a = 1.7048$ (in units of $\sigma$), giving $N = 4 \times 6^3 = 864$ atoms and a box size $L = a N_{\text{cells}} \approx 10.23$. To model liquid argon, we use $\varepsilon / k_B = 120~\text{K}$, and target the physical temperature $T_{\text{phys}} = 94.4~\text{K}$, corresponding to a reduced temperature
+For the simulations presented here we take $N_{\text{cells}} = 6$ and $a = 1.7000$ (in units of $\sigma$), chosen so that the reduced density $\rho^* = N/L^3 \approx 0.8141$ matches the instructed physical density $\rho = 1.374~\text{g/cm}^3$ for argon, giving $N = 4 \times 6^3 = 864$ atoms and a box size $L = a N_{\text{cells}} \approx 10.20$. To model liquid argon, we use $\varepsilon / k_B = 120~\text{K}$, and target the physical temperature $T_{\text{phys}} = 94.4~\text{K}$, corresponding to a reduced temperature
 \begin{equation}
     T^{*} = \frac{T_{\text{phys}}}{\varepsilon / k_B} \approx 0.787.
 \end{equation}
@@ -252,14 +252,14 @@ Figure~\ref{fig:Displacement plot} shows the diffusion coefficient from the 2 me
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.55\linewidth]{8.png}
-    \caption{Diffusion coefficient for MSD and VACF; the means are $\langle D_{MSD}\rangle = (2.63 \pm 0.06)\cdot 10^{-5}\,\mathrm{cm^2/s}$ and $\langle D_{VACF}\rangle = (2.53 \pm 0.11)\cdot 10^{-5}\,\mathrm{cm^2/s}$.}
+    \caption{Diffusion coefficient for MSD and VACF; the means are $\langle D_{MSD}\rangle = (2.35 \pm 0.07)\cdot 10^{-5}\,\mathrm{cm^2/s}$ and $\langle D_{VACF}\rangle = (2.48 \pm 0.11)\cdot 10^{-5}\,\mathrm{cm^2/s}$.}
     \label{fig:Displacement plot}
 \end{figure}
 
 
 
 
-\paragraph{Discussion:} Both methods yield diffusion coefficients that overestimate the reference value of Rahman~\cite{Rahman}, $D = 2.43\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$. $D_{\text{MSD}} = (2.63 \pm 0.06)\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$ and $D_{\text{VACF}} = (2.53 \pm 0.11)\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$, i.e. about $8\%$ and $4\%$ higher, respectively.
+\paragraph{Discussion:} Compared to the reference value of Rahman~\cite{Rahman}, $D = 2.43\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$, the two methods disagree in direction: $D_{\text{MSD}} = (2.35 \pm 0.07)\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$ is about $3\%$ lower, while $D_{\text{VACF}} = (2.48 \pm 0.11)\times 10^{-5}\ \mathrm{cm^2\,s^{-1}}$ is about $2\%$ higher.
 
 For the MSD method, the error comes mostly from the window chosen for the linear fit: the quadratic (ballistic) part should be disregarded before fitting to get a better slope estimate. For the VACF method, the error comes mostly from truncating the integral once the autocorrelation has decayed into noise, where the long-time tail is dominated by statistical fluctuations rather than signal.
 
@@ -267,7 +267,7 @@ For the MSD method, the error comes mostly from the window chosen for the linear
 \section{Average potential energy U}
 The total potential energy (cf Equation~\ref{eq:Tot_En}) is computed using MC such that $U = \langle E \rangle_\omega / N \approx \frac{1}{n_{\text{ave}}}\sum_{n=1}^{n_{\text{ave}}} \frac{E(\vec x^{(n)})}{N}$ where $\vec x^{(n)}$ is sampled following the Boltzmann weight normalized distribution $\omega(\vec x) = \frac{e^{-\beta E(\vec x)}}{Z}$.
 
-The blocking analysis is used with a depth of 17. For 200'000 saved samples, the average obtained is $U^*=-5.778 \Rightarrow U \approx (-9.573\cdot 10^{-21} \pm 0.81\cdot 10^{-24})$ [J], where the error is given by the blocking procedure in Figure~\ref{fig:block}. It gives the dependence of $\sigma_I$, the error on the potential, with $M$ the depth. It can be seen that a plateau is reached around $M=9$ to $M=12$. Beyond $M=12$ the number of independent blocks becomes too small and the error on $\sigma_I$ itself grows rapidly, making the estimate unreliable. A good idea is then to choose $M=12$ as blocking depth.
+The blocking analysis is used with a depth of 17. For 200'000 saved samples, the average obtained is $U^*=-5.824 \Rightarrow U \approx (-9.649\cdot 10^{-21} \pm 0.85\cdot 10^{-24})$ [J], where the error is given by the blocking procedure in Figure~\ref{fig:block}. It gives the dependence of $\sigma_I$, the error on the potential, with $M$ the depth. It can be seen that a plateau is reached around $M=9$ to $M=11$. Beyond $M=12$ the number of independent blocks becomes too small and the error on $\sigma_I$ itself grows rapidly, making the estimate unreliable. A good idea is then to choose $M=10$ as blocking depth.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.45\linewidth]{56.png}
@@ -275,7 +275,7 @@ The blocking analysis is used with a depth of 17. For 200'000 saved samples, the
     \label{fig:U_iter}
 \end{figure}
 
-The time correlation is defined such that $\tau = \frac{1}{2} \sum_{k \in \Omega} C_{AA}(k)$ where $C_{AA}(k) = \frac{\langle (A_n - \langle A_n \rangle)(A_{n+k} - \langle A_{n+k} \rangle) \rangle}{\langle A_n^2 \rangle - \langle A_n \rangle^2} = \frac{\langle A_n A_{n+k} \rangle - \langle A_n \rangle^2}{\sigma_A^2}$. Moreover $\sigma_I^2 = \frac{\sigma_A^2}{n_{ave}}\cdot 2\tau $ where $\sigma_A$ is the standard deviation for one sample. Once the blocking intervals exceed the correlation time, consecutive blocks become effectively independent and $\sigma_I$ reaches a plateau; the height of this plateau gives the corrected error $\Delta U \approx 4.9\cdot 10^{-4}\,\epsilon$. A large $\tau$ indicates that successive accepted configurations remain statistically dependent over many cycles. The converged value of $\tau$ is given by the height of the plateau in Figure~\ref{fig:tau}, i.e. approximately $\tau \approx 34$.
+The time correlation is defined such that $\tau = \frac{1}{2} \sum_{k \in \Omega} C_{AA}(k)$ where $C_{AA}(k) = \frac{\langle (A_n - \langle A_n \rangle)(A_{n+k} - \langle A_{n+k} \rangle) \rangle}{\langle A_n^2 \rangle - \langle A_n \rangle^2} = \frac{\langle A_n A_{n+k} \rangle - \langle A_n \rangle^2}{\sigma_A^2}$. Moreover $\sigma_I^2 = \frac{\sigma_A^2}{n_{ave}}\cdot 2\tau $ where $\sigma_A$ is the standard deviation for one sample. Once the blocking intervals exceed the correlation time, consecutive blocks become effectively independent and $\sigma_I$ reaches a plateau; the height of this plateau gives the corrected error $\Delta U \approx 5.1\cdot 10^{-4}\,\epsilon$. A large $\tau$ indicates that successive accepted configurations remain statistically dependent over many cycles. The converged value of $\tau$ is given by the height of the plateau in Figure~\ref{fig:tau}, i.e. approximately $\tau \approx 36$.
 
 \begin{figure}[H]
     \centering
@@ -300,7 +300,7 @@ The time correlation is defined such that $\tau = \frac{1}{2} \sum_{k \in \Omega
 
 
 \section{Conclusion}
-In this work, some properties of liquid argon were studied and compared to the Rahman paper \cite{Rahman}. The pair correlation function $g(r)$ has been computed using three different methods, all giving similar results and close to the Rahman paper. The structure factor was also computed using two different methods, NVE direct and NVE FT, the second one giving better values. The diffusion coefficient was also computed using the VACF and MSD methods, both overestimating the reference value from Rahman's paper. The average potential energy $U$ was computed using Monte Carlo simulation combined with a blocking analysis, giving $U \approx -9.57\times10^{-21}$~J with an estimated error $\Delta U \approx 0.81\times10^{-24}$~J. Overall, the results obtained from the different methods are in good agreement with each other and with the reference values of Rahman, validating the simulation approaches used in this work.
+In this work, some properties of liquid argon were studied and compared to the Rahman paper \cite{Rahman}. The pair correlation function $g(r)$ has been computed using three different methods, all giving similar results and close to the Rahman paper. The structure factor was also computed using two different methods, NVE direct and NVE FT, the second one giving better values. The diffusion coefficient was also computed using the VACF and MSD methods, in reasonable agreement with the reference value from Rahman's paper (VACF slightly above, MSD slightly below). The average potential energy $U$ was computed using Monte Carlo simulation combined with a blocking analysis, giving $U \approx -9.65\times10^{-21}$~J with an estimated error $\Delta U \approx 0.85\times10^{-24}$~J. Overall, the results obtained from the different methods are in good agreement with each other and with the reference values of Rahman, validating the simulation approaches used in this work.
 
 
 \newpage
